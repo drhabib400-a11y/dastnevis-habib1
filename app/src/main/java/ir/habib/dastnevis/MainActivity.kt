@@ -1,6 +1,5 @@
 package ir.habib.dastnevis
 
-import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -9,9 +8,10 @@ import android.provider.MediaStore
 import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.*
+import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 
-class MainActivity : Activity() {
+class MainActivity : ComponentActivity() {
     private lateinit var imageView: ImageView
     private lateinit var status: TextView
     private var selectedBitmap: Bitmap? = null
@@ -26,6 +26,7 @@ class MainActivity : Activity() {
             } else status.text = "عکس دریافت نشد؛ دوباره امتحان کنید."
         }
     }
+
     private val gallery = registerForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) {
             contentResolver.openInputStream(uri)?.use {
@@ -52,15 +53,19 @@ class MainActivity : Activity() {
         }
         val title = TextView(this).apply {
             text = "دست‌نویس حبیب"
-            textSize = 27f; setTextColor(0xFF173B50.toInt()); gravity = Gravity.CENTER
+            textSize = 27f
+            setTextColor(0xFF173B50.toInt())
+            gravity = Gravity.CENTER
         }
         root.addView(title, LinearLayout.LayoutParams(-1, 70))
         val subtitle = TextView(this).apply {
-            text = "اسکن هوشمند دست‌خط فارسی"; textSize = 16f
-            gravity = Gravity.CENTER; setTextColor(0xFF526875.toInt())
+            text = "اسکن هوشمند دست‌خط فارسی"
+            textSize = 16f
+            gravity = Gravity.CENTER
+            setTextColor(0xFF526875.toInt())
         }
         root.addView(subtitle, LinearLayout.LayoutParams(-1, 42))
-        button("📷 عکس‌برداری با دوربین") {
+        button("عکس‌برداری با دوربین") {
             camera.launch(Intent(MediaStore.ACTION_IMAGE_CAPTURE))
         }
         button("انتخاب عکس از گالری") { gallery.launch("image/*") }
@@ -69,15 +74,22 @@ class MainActivity : Activity() {
             scaleType = ImageView.ScaleType.FIT_CENTER
             setBackgroundColor(0xFFE2E9ED.toInt())
         }
-        root.addView(imageView, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = 12; bottomMargin = 12 })
+        root.addView(imageView, LinearLayout.LayoutParams(-1, 0, 1f).apply {
+            topMargin = 12
+            bottomMargin = 12
+        })
         status = TextView(this).apply {
             text = "برای شروع، از نوشته عکس بگیرید."
-            textSize = 15f; gravity = Gravity.CENTER; setTextColor(0xFF173B50.toInt())
+            textSize = 15f
+            gravity = Gravity.CENTER
+            setTextColor(0xFF173B50.toInt())
         }
         root.addView(status, LinearLayout.LayoutParams(-1, 56))
         val note = TextView(this).apply {
-            text = "نسخه آزمایشی: دوربین و انتخاب تصویر فعال است. موتور تشخیص فارسی و خروجی Word در مراحل بعد اضافه می‌شود."
-            textSize = 12f; gravity = Gravity.CENTER; setTextColor(0xFF657781.toInt())
+            text = "نسخه آزمایشی: دوربین و انتخاب تصویر فعال است. موتور تشخیص فارسی و خروجی Word هنوز اضافه نشده است."
+            textSize = 12f
+            gravity = Gravity.CENTER
+            setTextColor(0xFF657781.toInt())
         }
         root.addView(note, LinearLayout.LayoutParams(-1, 60))
         setContentView(root)
